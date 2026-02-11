@@ -137,3 +137,134 @@ La refactorización permitió:
 - Bajo acoplamiento  
 - Mayor claridad en responsabilidades  
 - Preparación para futura escalabilidad o microservicios  
+
+## Diagrama de clases
+
+```mermaid
+classDiagram
+
+%% =========================
+%% CLASES
+%% =========================
+
+class Usuario {
+  -id
+  -nombre
+  -email
+  -contraseñaHash
+  -nivelExperiencia
+  -ubicacionClimatica
+  
+  +registrarse()
+  +iniciarSesion()
+  +actualizarPerfil()
+  +suscribirsePremium()
+  +comprarProducto()
+  +reservarKit()
+}
+
+class Producto {
+  -id
+  -nombre
+  -descripcion
+  -precio
+  -tipo
+  -nivelRecomendado
+  -stock
+  
+  +actualizarPrecio()
+  +esAptoPara(nivelExperiencia)
+}
+
+class KitEspecializado {
+  -entorno
+  -listaItems
+  
+  +obtenerItems()
+  +verificarDisponibilidad()
+}
+
+class Orden {
+  -id
+  -fecha
+  -estado
+  -total
+  -direccionEnvio
+  
+  +calcularTotal()
+  +cambiarEstado()
+  +cancelar()
+}
+
+class Pago {
+  -id
+  -monto
+  -fecha
+  -metodo
+  -estado
+  
+  +procesarPago()
+  +confirmarPago()
+}
+
+class Suscripcion {
+  -id
+  -tipo
+  -fechaInicio
+  -fechaFin
+  -estado
+  -beneficios
+  
+  +activar()
+  +renovar()
+  +cancelar()
+}
+
+class Curso {
+  -id
+  -titulo
+  -descripcion
+  -nivelDificultad
+  -precio
+  -duracion
+  
+  +publicar()
+  +actualizarContenido()
+}
+
+class ReservaKit {
+  -id
+  -fechaInicio
+  -fechaFin
+  -estado
+  
+  +confirmarReserva()
+  +cancelarReserva()
+  +verificarMora()
+}
+
+%% =========================
+%% HERENCIA
+%% =========================
+
+Producto <|-- KitEspecializado
+ReservaKit --> KitEspecializado
+
+
+%% =========================
+%% RELACIONES
+%% =========================
+
+Usuario "1" --> "0..*" Orden
+Orden "1" --> "1..*" Producto
+Orden "1" --> "1" Pago
+Orden "1" --> "1..*" Curso
+
+Suscripcion "1" --> "1..*" Pago
+Usuario "1" --> "0..1" Suscripcion
+
+Usuario "0..*" --> "0..*" Curso
+
+Pago "1" --> "1" ReservaKit
+Usuario "1" --> "0..*" ReservaKit
+```
