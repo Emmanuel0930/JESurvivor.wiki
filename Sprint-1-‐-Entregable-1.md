@@ -1,3 +1,5 @@
+# Capa de Dominio – Implementación del núcleo de negocio
+
 ## 1. Contexto del dominio implementado
 
 JESurvivor es una plataforma orientada a supervivencia, comunidad y comercio para usuarios interesados en actividades outdoor, aprendizaje y preparación ante emergencias. Desde la Actividad 1 se definió un dominio compuesto por ocho entidades principales: **Usuario, Producto, KitEspecializado, Orden, Pago, Suscripción, Curso y ReservaKit**. Entre los flujos centrales del sistema se encuentran la compra de productos, la reserva de kits especializados y la suscripción premium.
