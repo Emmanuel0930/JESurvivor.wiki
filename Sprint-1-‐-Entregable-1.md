@@ -104,9 +104,9 @@ Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la 
 
 ```mermaid
 sequenceDiagram
-    participant API as Persona C (API View)
-    participant Service as Persona B (Service Layer)
-    participant Domain as Persona A (Models/Builder)
+    participant API(API View)
+    participant Service(Service Layer)
+    participant Domain(Models/Builder)
     participant Repo as Infraestructura (Repositories)
     participant Fact as Factory (Notifier)
 
