@@ -100,7 +100,7 @@ NotificadorFactory: Permite que el sistema sea flexible. En entorno de desarroll
 Beneficio: El código de negocio no sabe cómo se envía el mensaje, solo sabe que debe enviarse. Esto cumple con el principio Open/Closed de SOLID.
 
 Flujo de Ejecución (Diagrama de Secuencia)
-Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la Persona A y la infraestructura:
+Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la infraestructura:
 
 ```mermaid
 sequenceDiagram
