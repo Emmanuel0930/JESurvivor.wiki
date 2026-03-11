@@ -102,7 +102,8 @@ Beneficio: El código de negocio no sabe cómo se envía el mensaje, solo sabe q
 Flujo de Ejecución (Diagrama de Secuencia)
 Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la Persona A y la infraestructura:
 
-`sequenceDiagram
+```mermaid
+sequenceDiagram
     participant API as Persona C (API View)
     participant Service as Persona B (Service Layer)
     participant Domain as Persona A (Models/Builder)
@@ -118,4 +119,11 @@ Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la 
     Service->>Fact: get_notifier()
     Fact-->>Service: EmailNotifier
     Service->>Fact: enviar_confirmacion()
-    Service-->>API: Resultado (201 Created)`
+    Service-->>API: Resultado (201 Created)
+
+Estructura de carpetas (Capa de Aplicación)
+blog/Application/services.py: Lógica de orquestación y casos de uso.
+
+blog/Application/Factories.py: Implementación del Factory Pattern.
+
+blog/tests/test_services.py: Pruebas unitarias de la lógica de negocio.
