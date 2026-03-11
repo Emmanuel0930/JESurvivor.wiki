@@ -81,3 +81,41 @@ Esta distribución favorece bajo acoplamiento y prepara el código para que la c
 ## 8. Conclusión
 
 La capa de dominio implementada en esta fase constituye un avance funcional y coherente con el diseño original de JESurvivor. Se desarrolló el **50 %** de las entidades propuestas, se respetó la relación de herencia y asociación planteada en la Actividad 1, y se aplicó el patrón **Builder** en la entidad más compleja del flujo seleccionado. Con ello, el proyecto queda listo para que la capa de aplicación orqueste el caso de uso y la capa de presentación lo exponga mediante la API y el frontend.
+
+## 9. Capa de Aplicación — Lógica de Negocio y OrquestaciónCapa de Aplicación — Lógica de Negocio y Orquestación
+Siguiendo el requerimiento de "Prohibido lógica de negocio en Views o Serializers", se implementó una capa intermedia de servicios que actúa como el cerebro del sistema JESurvivor.
+
+Implementación del Service Layer
+Se crearon servicios especializados en blog/Application/services.py para desacoplar la API de las reglas de negocio:
+
+ReservaService: Orquesta el flujo de "Reserva de Kits". Valida disponibilidad atómica (evitando solapamientos de fechas) y utiliza el ReservaKitBuilder de la capa de dominio para garantizar objetos válidos.
+
+CursoService: Gestiona la adquisición de cursos, validando estados de actividad y evitando compras duplicadas antes de persistir en la base de datos.
+
+Patrón Factory (Inversión de Dependencias)
+Para el manejo de notificaciones, se implementó el patrón Factory en blog/Application/Factories.py.
+
+NotificadorFactory: Permite que el sistema sea flexible. En entorno de desarrollo (DEV), el sistema usa un MockNotifier (logs); en producción (PROD), cambia automáticamente a EmailNotifier para envíos reales.
+
+Beneficio: El código de negocio no sabe cómo se envía el mensaje, solo sabe que debe enviarse. Esto cumple con el principio Open/Closed de SOLID.
+
+Flujo de Ejecución (Diagrama de Secuencia)
+Este diagrama ilustra cómo la Capa de Aplicación coordina a los modelos de la Persona A y la infraestructura:
+
+`sequenceDiagram
+    participant API as Persona C (API View)
+    participant Service as Persona B (Service Layer)
+    participant Domain as Persona A (Models/Builder)
+    participant Repo as Infraestructura (Repositories)
+    participant Fact as Factory (Notifier)
+
+    API->>Service: crear_reserva(datos)
+    Service->>Repo: verificar_disponibilidad(kit_id, fechas)
+    Repo-->>Service: disponible: true
+    Service->>Domain: ReservaKitBuilder().build()
+    Domain-->>Service: Instancia de Reserva
+    Service->>Repo: guardar(reserva)
+    Service->>Fact: get_notifier()
+    Fact-->>Service: EmailNotifier
+    Service->>Fact: enviar_confirmacion()
+    Service-->>API: Resultado (201 Created)`
