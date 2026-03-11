@@ -147,7 +147,6 @@ blog/tests/test_services.py: Pruebas unitarias de la lógica de negocio.
 3. [APIView — Manejo de Solicitudes](#3-apiview--manejo-de-solicitudes)
    - 3.1 [Por qué APIView](#31-por-qué-apiview)
    - 3.2 [Catálogo de Vistas](#32-catálogo-de-vistas)
-   - 3.3 [Estrategia de Resolución de Usuario](#33-estrategia-de-resolución-de-usuario)
 4. [Semántica de Códigos de Estado HTTP](#4-semántica-de-códigos-de-estado-http)
    - 4.1 [201 Created](#41-201-created)
    - 4.2 [400 Bad Request](#42-400-bad-request)
@@ -243,22 +242,6 @@ Cada método `get()` o `post()` sigue el mismo patrón disciplinado:
 | `ListarReservasUsuarioView` | GET | `/reserva/mis-reservas/` | Lista todas las reservas del usuario actual. |
 | `ListarCursosView` | GET | `/curso/` | Lista todos los cursos activos. |
 | `ComprarCursoView` | POST | `/curso/comprar/` | Compra un curso para el usuario actual. |
-
-### 3.3 Estrategia de Resolución de Usuario
-
-La función auxiliar `resolver_usuario_actual(request)` en `views.py` implementa una estrategia de resolución de identidad por niveles de prioridad, diseñada para operar en distintos contextos de autenticación sin romper el contrato de la API:
-
-```
-Prioridad 1 — Sesión Django / autenticación por token (request.user.is_authenticated)
-    ↓ (si no está autenticado)
-Prioridad 2 — Cabecera X-User-Id o parámetro de consulta ?usuario_id
-    ↓ (si no se proporciona)
-Prioridad 3 — Primer usuario en la base de datos (desarrollo / datos semilla)
-    ↓ (si la base de datos está vacía)
-Prioridad 4 — Usuario demo creado automáticamente (demo@jesurvivor.local)
-```
-
-Este diseño aísla la Capa de Presentación del mecanismo de autenticación específico en uso. Cuando se integre un sistema de autenticación real (JWT, OAuth2, propagación de tokens por API Gateway), solo la Prioridad 1 de esta función necesitará modificarse.
 
 ---
 
