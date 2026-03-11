@@ -153,9 +153,8 @@ blog/tests/test_services.py: Pruebas unitarias de la lógica de negocio.
    - 4.3 [404 Not Found](#43-404-not-found)
    - 4.4 [409 Conflict](#44-409-conflict)
    - 4.5 [Mapeo: Excepción de Dominio → Código HTTP](#45-mapeo-excepción-de-dominio--código-http)
-5. [Enrutamiento de URLs](#5-enrutamiento-de-urls)
-6. [Documentación OpenAPI](#6-documentación-openapi)
-7. [Futuro: Integración con API Gateway](#7-futuro-integración-con-api-gateway)
+5. [Documentación OpenAPI](#6-documentación-openapi)
+6. [Futuro: Integración con API Gateway](#7-futuro-integración-con-api-gateway)
 
 ---
 
@@ -321,26 +320,7 @@ La siguiente tabla recoge el mapeo completo definido en todas las vistas:
 
 ---
 
-## 5. Enrutamiento de URLs
-
-Las rutas están definidas en [`blog/Presentation/urls.py`](../blob/main/blog/Presentation/urls.py) y se encuentran bajo el prefijo de aplicación `blog/` configurado en la URL de configuración raíz.
-
-```
-/usuario/actual/           GET   — Perfil del usuario actual
-/kit/                      GET   — Listar kits de supervivencia
-/reserva/crear/            POST  — Crear reserva
-/reserva/disponibilidad/   POST  — Verificar disponibilidad de kit
-/reserva/cancelar/         POST  — Cancelar reserva
-/reserva/mis-reservas/     GET   — Historial de reservas del usuario
-/curso/                    GET   — Listar cursos activos
-/curso/comprar/            POST  — Comprar curso
-```
-
-Todos los endpoints siguen una convención de nomenclatura recurso-acción. Las operaciones mutantes se mapean consistentemente a `POST` en lugar de `PUT`/`PATCH`, reflejando la naturaleza orientada a comandos de los servicios de la Capa de Aplicación.
-
----
-
-## 6. Documentación OpenAPI
+## 5. Documentación OpenAPI
 
 Cada vista está anotada con `@extend_schema` de `drf-spectacular`. Estas anotaciones declaran:
 
@@ -367,7 +347,7 @@ Esto produce una especificación OpenAPI completamente tipada y legible por máq
 
 ---
 
-## 7. Futuro: Integración con API Gateway
+## 6. Futuro: Integración con API Gateway
 
 La Capa de Presentación está arquitecturada para soportar el enrutamiento a través de un **API Gateway** sin necesidad de modificar la lógica de la aplicación. Las siguientes decisiones de diseño facilitan esta transición.
 
