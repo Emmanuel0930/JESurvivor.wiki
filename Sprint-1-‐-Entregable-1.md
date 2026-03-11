@@ -120,7 +120,7 @@ sequenceDiagram
     Fact-->>Service: EmailNotifier
     Service->>Fact: enviar_confirmacion()
     Service-->>API: Resultado (201 Created)
-
+```
 Estructura de carpetas (Capa de Aplicación)
 blog/Application/services.py: Lógica de orquestación y casos de uso.
 
