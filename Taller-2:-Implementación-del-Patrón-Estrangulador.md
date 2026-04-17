@@ -18,3 +18,7 @@ Este módulo presenta una alta frecuencia de cambio, ya que las reglas de negoci
 Además, aunque depende de entidades como Usuario y KitEspecializado, su acoplamiento es moderado, ya que opera principalmente sobre datos, lo que permite exponer esta lógica mediante una API REST en un microservicio Flask.
 
 La extracción de este módulo permitirá aislar la lógica crítica del sistema, mejorar la escalabilidad y evitar sobrecargar el monolito Django.
+
+## Solución arquitectonica
+
+
