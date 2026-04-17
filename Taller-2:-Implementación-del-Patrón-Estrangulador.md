@@ -1,3 +1,4 @@
+# Implementación del Patrón Estrangulador
 
 ## Matriz de Decisión y Selección
 
@@ -8,6 +9,7 @@
 | Cursos / Compras | Baja | Media | Alta | Mantener |
 | Reservas de Kit | Media/Alta | Alta | Media | Estrangular |
 
+## Justificación
 
 El módulo de reservas de kits fue seleccionado para ser estrangulado debido a que concentra la mayor parte de la lógica de negocio del sistema, incluyendo validaciones de fechas, disponibilidad de stock y compatibilidad entre el usuario y el kit.
 
